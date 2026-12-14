@@ -72,6 +72,8 @@ ICONS = {
     'smartphone': '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
     'heart': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    'monitor': '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+    'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
 }
 
 
@@ -440,6 +442,41 @@ def build_home():
 STEP_LABEL = {'done': '완료', 'now': '진행 중', 'next': '예정'}
 
 
+def pc_section(a, rp):
+    pc = a['pc']
+    shots = ''.join(
+        f'<figure class="pc-shot"><img src="{rp}assets/img/shots/{f}" alt="{escape(cap)}" width="1600" height="900" loading="lazy" decoding="async">'
+        f'<figcaption>{escape(cap)}</figcaption></figure>' for f, cap in pc['shots'])
+    points = ''.join(f'<li>{icon("check")}<span>{escape(p)}</span></li>' for p in pc['points'])
+    if pc.get('store_url'):
+        store_btn = (f'<a class="btn btn-primary" href="{pc["store_url"]}" target="_blank" rel="noopener">'
+                     f'{icon("monitor")} Microsoft Store에서 받기</a>')
+    else:
+        store_btn = f'<span class="btn btn-ghost pc-soon" aria-disabled="true">{icon("monitor")} Microsoft Store · 곧 공개</span>'
+    file_btn = (f'<a class="btn {"btn-ghost" if pc.get("store_url") else "btn-primary"}" href="{pc["file_url"]}" rel="noopener">'
+                f'{icon("download")} 설치 파일 받기 ({pc["file_size"]})</a>')
+    notes = ''.join(f'<li>{icon("info")}<span>{n}</span></li>' for n in pc['notes'])
+    return f'''
+<section class="section" id="pc" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Windows PC</span>
+      <h2 class="title">{pc["title"]}</h2>
+      <p class="pc-lead">{escape(pc["lead"])}</p>
+    </div>
+    <div class="pc-shots reveal">{shots}</div>
+    <div class="info-grid pc-grid">
+      <div class="panel reveal"><h3>PC 판으로 할 수 있는 것</h3><ul class="note-list pc-points">{points}</ul></div>
+      <div class="panel reveal" data-d="1"><h3>받기</h3>
+        <div class="cta-row pc-cta">{store_btn}{file_btn}</div>
+        <ul class="note-list pc-notes">{notes}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+
+
 def build_app(a):
     rp = '../../'
     live = a['status'] == 'live'
@@ -460,7 +497,9 @@ def build_app(a):
     out.append(f'<body style="{app_vars(a)}">\n' + header(rp))
 
     tags = ''.join(f'<span class="tag">{t}</span>' for t in a['tags'])
-    if live:
+    if live and a.get('pc'):
+        cta = (f'{play_badge(a, rp)}<a class="btn btn-ghost" href="#pc">{icon("monitor")} Windows PC 판 받기</a>')
+    elif live:
         cta = (f'{play_badge(a, rp)}<a class="btn btn-ghost" href="#features">주요 기능 보기</a>')
     else:
         cta = (f'<a class="btn btn-primary" href="{notify_mail(a)}">{icon("bell")} 출시 소식 받기</a>'
@@ -544,6 +583,10 @@ def build_app(a):
 </section>
 ''')
 
+    # PC 판 (있을 때만)
+    if a.get('pc'):
+        out.append(pc_section(a, rp))
+
     # notes / steps + info
     left = []
     if a.get('steps'):
@@ -560,7 +603,7 @@ def build_app(a):
         rows.append(('최근 업데이트', a['updated']))
     else:
         rows.append(('진행 상태', STATUS_LABEL[a['status']]))
-    rows += [('지원 기기', 'Android'),
+    rows += [('지원 기기', a.get('devices', 'Android')),
              ('개인정보처리방침', f'<a href="{a["privacy"]}" target="_blank" rel="noopener">보기</a>'),
              ('문의', f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>')]
     info = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
