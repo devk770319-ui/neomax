@@ -337,6 +337,7 @@ def build_home():
         <ul class="checks">{checks}</ul>
         <div class="cta-row">
           {play_badge(a, rp)}
+          {f'<a class="btn btn-ghost btn-sm" href="apps/{a["slug"]}/#pc">{icon("monitor")} Windows PC 판</a>' if a.get('pc') else ''}
           <a class="link-more" href="apps/{a["slug"]}/">자세히 보기 {icon('arrow')}</a>
         </div>
       </div>
