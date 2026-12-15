@@ -90,12 +90,12 @@ APPS = [
                 '14개 언어를 지원합니다.',
             ],
             store_url='',   # Microsoft Store 공개 후 https://apps.microsoft.com/detail/9P1CKDX34MZN
-            file_url='https://github.com/devk770319-ui/neomax/releases/download/harukan-pc-1.0.1/Harukan-Setup-1.0.1.exe',
+            file_url='https://github.com/devk770319-ui/neomax/releases/download/harukan-pc-1.0.2/Harukan-Setup-1.0.2.exe',
             file_size='117MB',
             notes=[
                 'Windows 10(버전 2004 이상)·11, 64비트(x64)용입니다.',
                 '설치할 때 「Windows의 PC 보호」 창이 뜨면 「추가 정보」 → 「실행」을 누르세요. 아직 Microsoft Store 등록 전이라 나오는 안내입니다.',
-                '설치 파일로 설치한 PC 판은 자동으로 업데이트되지 않습니다. 새 버전이 나오면 이 페이지에서 다시 받아 주세요. Microsoft Store 판은 스토어가 알아서 업데이트합니다.',
+                '1.0.2부터 설치 파일 판도 자동으로 업데이트됩니다. 1.0.0·1.0.1을 쓰고 있다면 이 페이지에서 새 설치 파일을 한 번만 받아 덮어 설치해 주세요. 일기는 그대로 남습니다.',
             ],
         ),
         privacy='https://devk770319-ui.github.io/neomax-policies/harukan/',
