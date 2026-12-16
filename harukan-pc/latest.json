@@ -1,10 +1,10 @@
 {
   "v": 1,
   "app": "harukan-pc",
-  "version": "1.0.2",
-  "url": "https://github.com/devk770319-ui/neomax/releases/download/harukan-pc-1.0.2/Harukan-Setup-1.0.2.exe",
-  "sha256": "1cac56c6d41a0c36aabd74e4542340c289c11e481d974f1254d46c877e768986",
-  "size": 122825407,
-  "date": "2026-12-15T08:54:07.317Z",
-  "sig": "D2Reb7vL/vGtTye4RflcxZPqAfoexCbdTrFkLIzMXe8w//UlnirqnrNjQCf8cJ77yw4JpYMGsBzAUQC69zdnCw=="
+  "version": "1.0.3",
+  "url": "https://github.com/devk770319-ui/neomax/releases/download/harukan-pc-1.0.3/Harukan-Setup-1.0.3.exe",
+  "sha256": "caba51b72f113451ea21da99aa1b837bad0ac326397fa4642718f7036d38fffb",
+  "size": 122826977,
+  "date": "2026-12-15T18:09:12.932Z",
+  "sig": "u7fBEaAldyiz0TZ6Y6qXrK/MhuYSmJP+OQIXc4aftMwUE3m4eFkFUkpdPtx8/YrYmXMng4cRo7iCd669Nm9NBQ=="
 }

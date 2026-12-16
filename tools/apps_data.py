@@ -90,7 +90,7 @@ APPS = [
                 '14개 언어를 지원합니다.',
             ],
             store_url='',   # Microsoft Store 공개 후 https://apps.microsoft.com/detail/9P1CKDX34MZN
-            file_url='https://github.com/devk770319-ui/neomax/releases/download/harukan-pc-1.0.2/Harukan-Setup-1.0.2.exe',
+            file_url='https://github.com/devk770319-ui/neomax/releases/download/harukan-pc-1.0.3/Harukan-Setup-1.0.3.exe',
             file_size='117MB',
             notes=[
                 'Windows 10(버전 2004 이상)·11, 64비트(x64)용입니다.',
